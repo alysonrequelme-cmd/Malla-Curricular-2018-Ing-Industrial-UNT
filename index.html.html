@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Malla Ingeniería Industrial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Ingeniería Industrial</h1>
+        <div id="stats-header">
+            <strong>Progreso Total:</strong> <span id="total-ap-credits">0 / 220</span> cr.
+        </div>
+        <p class="instrucciones">PC: Click Izq (Aprobar) | Click Der (Planear) · Móvil: Tocar (Aprobar) | Mantener (Planear)</p>
+    </header>
+
+    <main id="app-container">
+        <div id="malla-grid"></div>
+
+        <button id="toggle-planner" onclick="togglePlanner()">Ver Plan ( <span id="btn-total">0</span> cr. )</button>
+
+        <aside id="planner-panel">
+            <div class="planner-header">
+                <h2>Planificador de Ciclo</h2>
+                <button onclick="togglePlanner()" class="close-btn">✕</button>
+            </div>
+
+            <div class="cycle-filter-box">
+                <span class="filter-title">Resaltar apertura por ciclo:</span>
+                <div class="cycle-toggle-group" role="group" aria-label="Filtro de ciclos pares o impares">
+                    <button type="button" class="filter-btn active" data-filter="all" onclick="setCycleFilter('all')">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="odd" onclick="setCycleFilter('odd')">Impares</button>
+                    <button type="button" class="filter-btn" data-filter="even" onclick="setCycleFilter('even')">Pares</button>
+                </div>
+            </div>
+
+            <div id="status-card" class="planner-card">
+                <p>Límite: <strong>22 cr.</strong></p>
+                <p>Total Planeado: <span id="planned-total">0</span> <small>cr.</small></p>
+                <div id="warning-msg" style="display:none;">⚠️ EXCESO DE CRÉDITOS</div>
+            </div>
+
+            <ul id="planned-list"></ul>
+            <button class="reset-btn" onclick="resetAll()">Reiniciar Todo</button>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
